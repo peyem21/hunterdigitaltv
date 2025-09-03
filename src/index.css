@@ -1,0 +1,600 @@
+/* @import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap'); */
+
+/* Custom utilities */
+/* @layer utilities {
+  .bg-gradient-animated {
+    background: linear-gradient(45deg, #000000, #1a1a1a, #dc2626);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+  
+  .text-gradient {
+    background: linear-gradient(45deg, #fff, #dc2626);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .text-gradient-red {
+    background: linear-gradient(45deg, #dc2626, #ef4444);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+  }
+  
+  .glass-red {
+    background: rgba(220, 38, 38, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+  }
+} */
+
+/* Smooth scrolling */
+/* html {
+  scroll-behavior: smooth;
+} */
+
+/* Custom scrollbar */
+/* ::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ef4444;
+} */
+
+/* Selection color */
+/* ::selection {
+  background: #dc2626;
+  color: white;
+} */
+
+/* React specific styles */
+/* #root {
+  min-height: 100vh;
+} */
+
+/* Animation classes for React components */
+/* .animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+} */
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* Base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans bg-black text-white;
+  }
+  
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+/* Component styles */
+@layer components {
+  .text-gradient {
+    @apply bg-gradient-to-r from-white to-red bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-red {
+    @apply bg-gradient-to-r from-red to-red-light bg-clip-text text-transparent;
+  }
+  
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-red/20;
+  }
+  
+  .glass-red {
+    @apply bg-red/10 backdrop-blur-md border border-red/30;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-red to-red-light text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:shadow-red/40 transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-red text-white hover:bg-red hover:text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300;
+  }
+  
+  .form-input {
+    @apply w-full px-4 py-3 bg-black/50 border border-red/30 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-red focus:ring-2 focus:ring-red/20 transition-all duration-300;
+  }
+  
+  .form-input-error {
+    @apply border-red-500 focus:border-red-500;
+  }
+  
+  .service-card {
+    @apply glass p-8 rounded-2xl hover:glass-red transform hover:-translate-y-2 transition-all duration-300 group cursor-pointer;
+  }
+}
+
+/* Utility styles */
+@layer utilities {
+  .bg-gradient-animated {
+    background: linear-gradient(45deg, #000000, #1a1a1a, #dc2626);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+  
+  .animate-on-scroll {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+  
+  .animate-on-scroll.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+/* Custom keyframes */
+@keyframes gradient {
+  0%, 100% { 
+    background-position: 0% 50%; 
+  }
+  50% { 
+    background-position: 100% 50%; 
+  }
+}
+
+@keyframes float {
+  0% { 
+    transform: translateY(100vh) rotate(0deg); 
+    opacity: 0; 
+  }
+  10% { 
+    opacity: 1; 
+  }
+  90% { 
+    opacity: 1; 
+  }
+  100% { 
+    transform: translateY(-100vh) rotate(360deg); 
+    opacity: 0; 
+  }
+}
+
+@keyframes glow {
+  from { 
+    filter: drop-shadow(0 0 5px rgba(220, 38, 38, 0.5)); 
+  }
+  to { 
+    filter: drop-shadow(0 0 15px rgba(220, 38, 38, 0.8)); 
+  }
+}
+
+@keyframes shimmer {
+  0% { 
+    transform: translateX(-100%) translateY(-100%) rotate(-45deg); 
+  }
+  100% { 
+    transform: translateX(100%) translateY(100%) rotate(-45deg); 
+  }
+}
+
+@keyframes musicWave {
+  0% { 
+    transform: scaleY(0.3); 
+  }
+  100% { 
+    transform: scaleY(1); 
+  }
+}
+
+@keyframes pulseRed {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.5; 
+  }
+}
+
+@keyframes fadeInUp {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  @apply w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-red rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-red-light;
+}
+
+/* Selection styles */
+::selection {
+  @apply bg-red text-white;
+}
+
+::-moz-selection {
+  @apply bg-red text-white;
+}
+
+/* Focus styles for accessibility */
+.focus-visible {
+  @apply outline-none ring-2 ring-red ring-offset-2 ring-offset-black;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .text-gradient,
+  .text-gradient-red {
+    @apply text-white;
+    -webkit-text-fill-color: white;
+  }
+  
+  .glass,
+  .glass-red {
+    @apply border-2 border-red;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .bg-gradient-animated {
+    animation: none;
+    @apply bg-gradient-to-br from-black via-black-light to-red-dark;
+  }
+}
+
+/* Loading states */
+.loading-skeleton {
+  @apply bg-gray-800 animate-pulse rounded;
+}
+
+.loading-text {
+  @apply h-4 bg-gray-700 animate-pulse rounded mb-2;
+}
+
+.loading-button {
+  @apply bg-gray-700 animate-pulse rounded-full;
+}
+
+/* Error states */
+.error-message {
+  @apply text-red-400 text-sm mt-1 block;
+}
+
+.error-border {
+  @apply border-red-500 focus:border-red-500 focus:ring-red-500/20;
+}
+
+/* Success states */
+.success-message {
+  @apply text-green-400 text-sm mt-1 block;
+}
+
+.success-border {
+  @apply border-green-500 focus:border-green-500 focus:ring-green-500/20;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    @apply hidden;
+  }
+  
+  .mobile-full {
+    @apply w-full;
+  }
+  
+  .mobile-center {
+    @apply text-center;
+  }
+  
+  .mobile-stack {
+    @apply flex-col items-center;
+  }
+  
+  /* Reduce particle count on mobile */
+  .particle:nth-child(n+31) {
+    @apply hidden;
+  }
+}
+
+/* Dark mode support (already dark by default, but for completeness) */
+@media (prefers-color-scheme: dark) {
+  body {
+    @apply bg-black text-white;
+  }
+}
+
+/* Light mode override (if needed) */
+@media (prefers-color-scheme: light) {
+  body {
+    @apply bg-black text-white; /* Keep dark theme regardless */
+  }
+}
+
+/* Custom animations for specific elements */
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-float {
+  animation: float 20s infinite linear;
+}
+
+.animate-music-wave {
+  animation: musicWave 1s infinite alternate;
+}
+
+.animate-pulse-red {
+  animation: pulseRed 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out;
+}
+
+/* Hover effects */
+.hover-lift {
+  @apply transition-transform duration-300;
+}
+
+.hover-lift:hover {
+  @apply -translate-y-2;
+}
+
+.hover-scale {
+  @apply transition-transform duration-300;
+}
+
+.hover-scale:hover {
+  @apply scale-105;
+}
+
+.hover-glow:hover {
+  @apply shadow-lg shadow-red/30;
+}
+
+/* Interactive elements */
+.interactive {
+  @apply cursor-pointer select-none;
+}
+
+.interactive:active {
+  @apply scale-95;
+}
+
+/* Typography enhancements */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+}
+
+/* Layout utilities */
+.container-custom {
+  @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-padding {
+  @apply py-16 md:py-20;
+}
+
+.content-spacing {
+  @apply space-y-6 md:space-y-8;
+}
+
+/* Form enhancements */
+.form-group {
+  @apply mb-6;
+}
+
+.form-label {
+  @apply block text-white font-semibold mb-2;
+}
+
+.form-required {
+  @apply text-red;
+}
+
+.form-help {
+  @apply text-gray-400 text-sm mt-1;
+}
+
+/* Card variations */
+.card-hover {
+  @apply transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl;
+}
+
+.card-glass {
+  @apply glass backdrop-blur-md;
+}
+
+.card-glass-red {
+  @apply glass-red backdrop-blur-md;
+}
+
+/* Button variations */
+.btn-ghost {
+  @apply bg-transparent border-2 border-red text-red hover:bg-red hover:text-white transition-all duration-300;
+}
+
+.btn-outline {
+  @apply border-2 border-white text-white hover:bg-white hover:text-black transition-all duration-300;
+}
+
+.btn-disabled {
+  @apply opacity-50 cursor-not-allowed pointer-events-none;
+}
+
+/* Navigation enhancements */
+.nav-link {
+  @apply relative transition-colors duration-300;
+}
+
+.nav-link::after {
+  @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-red transition-all duration-300;
+}
+
+.nav-link:hover::after {
+  @apply w-full;
+}
+
+/* Social icons */
+.social-icon {
+  @apply w-6 h-6 text-gray-400 hover:text-red transition-colors duration-300;
+}
+
+/* Status indicators */
+.status-online {
+  @apply w-3 h-3 bg-green-500 rounded-full animate-pulse;
+}
+
+.status-offline {
+  @apply w-3 h-3 bg-gray-500 rounded-full;
+}
+
+.status-busy {
+  @apply w-3 h-3 bg-red-500 rounded-full;
+}
+
+/* Progress indicators */
+.progress-bar {
+  @apply w-full bg-gray-700 rounded-full h-2;
+}
+
+.progress-fill {
+  @apply bg-gradient-to-r from-red to-red-light h-2 rounded-full transition-all duration-500;
+}
+
+/* Notification styles */
+.notification {
+  @apply fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg backdrop-blur-md;
+}
+
+.notification-success {
+  @apply bg-green-500/20 border border-green-500/30 text-green-300;
+}
+
+.notification-error {
+  @apply bg-red-500/20 border border-red-500/30 text-red-300;
+}
+
+.notification-info {
+  @apply bg-blue-500/20 border border-blue-500/30 text-blue-300;
+}
+
+.notification-warning {
+  @apply bg-yellow-500/20 border border-yellow-500/30 text-yellow-300;
+}
+
+/* Accessibility improvements */
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+.focus-visible {
+  @apply outline-none ring-2 ring-red ring-offset-2 ring-offset-black;
+}
+
+/* Skip link */
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-red text-white px-4 py-2 rounded font-bold z-50;
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Custom media queries */
+@media (max-width: 640px) {
+  .text-5xl {
+    @apply text-4xl;
+  }
+  
+  .text-7xl {
+    @apply text-5xl;
+  }
+  
+  .px-8 {
+    @apply px-6;
+  }
+  
+  .py-4 {
+    @apply py-3;
+  }
+}
